@@ -34,10 +34,11 @@ export default function Header() {
     );
   }
 
-  const { user, openAuthModal, logout, setMode } = context;
+  const { user, logout, mode, setMode } = context;
   
-  const handleWorkerModeClick = () => {
-    setMode('worker');
+  const handleToggleMode = () => {
+    const newMode = mode === 'worker' ? 'poster' : 'worker';
+    setMode(newMode);
     router.push('/');
   };
 
@@ -56,7 +57,9 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-4">
-            <Button variant="outline" onClick={handleWorkerModeClick}>Worker Mode</Button>
+            <Button variant="outline" onClick={handleToggleMode}>
+              {mode === 'worker' ? 'Home' : 'Worker Mode'}
+            </Button>
 
           {user ? (
             <DropdownMenu>

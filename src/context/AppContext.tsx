@@ -21,7 +21,7 @@ interface AppContextType {
 export const AppContext = createContext<AppContextType | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [mode, setMode] = useState<ViewMode>('worker');
+  const [mode, setMode] = useState<ViewMode>('poster');
   const [user, setUser] = useState<User | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
