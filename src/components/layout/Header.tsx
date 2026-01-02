@@ -84,9 +84,6 @@ export default function Header() {
             </DropdownMenu>
           ) : (
             <>
-                <Button onClick={openAuthModal} className="bg-primary hover:bg-primary/90">
-                    Log In / Sign Up
-                </Button>
             </>
           )}
         </div>
