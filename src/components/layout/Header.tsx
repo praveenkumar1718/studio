@@ -5,9 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { AppContext } from '@/context/AppContext';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -17,11 +14,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Search, MapPin, User as UserIcon, LogOut, Building2, HardHat } from 'lucide-react';
+import { MapPin, User as UserIcon, LogOut } from 'lucide-react';
 import Logo from '../Logo';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
   const context = useContext(AppContext);
+  const router = useRouter();
 
   if (!context) {
     return (
@@ -35,10 +34,11 @@ export default function Header() {
     );
   }
 
-  const { user, openAuthModal, logout, mode, setMode } = context;
+  const { user, openAuthModal, logout, setMode } = context;
   
-  const handleModeChange = (checked: boolean) => {
-    setMode(checked ? 'poster' : 'worker');
+  const handleWorkerModeClick = () => {
+    setMode('worker');
+    router.push('/');
   };
 
   return (
@@ -55,24 +55,8 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="hidden md:flex flex-1 max-w-xl mx-6 items-center">
-          <div className="relative w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search for jobs or workers..." className="pl-10 h-11" />
-          </div>
-        </div>
-
         <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center space-x-2">
-                <HardHat className="h-5 w-5 text-muted-foreground" />
-                <Switch 
-                    id="mode-toggle"
-                    checked={mode === 'poster'}
-                    onCheckedChange={handleModeChange}
-                />
-                <Building2 className="h-5 w-5 text-muted-foreground" />
-            </div>
-
+            <Button variant="outline" onClick={handleWorkerModeClick}>Worker Mode</Button>
 
           {user ? (
             <DropdownMenu>
@@ -100,29 +84,13 @@ export default function Header() {
             </DropdownMenu>
           ) : (
             <>
-                <Button onClick={openAuthModal} className="hidden md:inline-flex bg-primary hover:bg-primary/90">
+                <Button onClick={openAuthModal} className="bg-primary hover:bg-primary/90">
                     Log In / Sign Up
-                </Button>
-                <Button onClick={openAuthModal} variant="ghost" size="icon" className="md:hidden">
-                    <UserIcon />
                 </Button>
             </>
           )}
         </div>
       </div>
-       <div className="md:hidden container mx-auto px-4 pb-4 flex items-center gap-4 justify-center border-t pt-3">
-            <div className="flex items-center space-x-2">
-                <HardHat className="h-5 w-5 text-muted-foreground" />
-                <Switch 
-                    id="mode-toggle-mobile"
-                    checked={mode === 'poster'}
-                    onCheckedChange={handleModeChange}
-                    aria-label="Toggle between worker and poster mode"
-                />
-                <Building2 className="h-5 w-5 text-muted-foreground" />
-            </div>
-            <p className="text-sm font-medium">{mode === 'worker' ? "Finding Work" : "Finding Talent"}</p>
-        </div>
     </header>
   );
 }
