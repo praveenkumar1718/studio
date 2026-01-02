@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AppContext } from '@/context/AppContext';
@@ -14,13 +14,44 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { MapPin, User as UserIcon, LogOut } from 'lucide-react';
+import { MapPin, User as UserIcon, LogOut, Search } from 'lucide-react';
 import Logo from '../Logo';
 import { useRouter } from 'next/navigation';
+import { Input } from '../ui/input';
 
 export default function Header() {
   const context = useContext(AppContext);
   const router = useRouter();
+  const [location, setLocation] = useState('San Francisco, CA');
+
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          try {
+            const { latitude, longitude } = position.coords;
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
+            );
+            const data = await response.json();
+            if (data.address) {
+              setLocation(`${data.address.city}, ${data.address.state}`);
+            } else {
+              setLocation('Location not found');
+            }
+          } catch (error) {
+            console.error('Error fetching location:', error);
+            setLocation('Location unavailable');
+          }
+        },
+        () => {
+          setLocation('Enable location');
+        }
+      );
+    } else {
+      setLocation('Location not supported');
+    }
+  }, []);
 
   if (!context) {
     return (
@@ -49,10 +80,19 @@ export default function Header() {
           <Link href="/" className="flex items-center space-x-2">
             <Logo />
           </Link>
-
           <div className="hidden lg:flex items-center gap-2">
             <MapPin className="h-5 w-5 text-muted-foreground" />
-            <span className="font-medium">San Francisco, CA</span>
+            <span className="font-medium">{location}</span>
+          </div>
+        </div>
+        <div className="hidden md:flex flex-grow max-w-md items-center">
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input
+              type="search"
+              placeholder="Search for services or workers..."
+              className="w-full rounded-full bg-background pl-10"
+            />
           </div>
         </div>
 
