@@ -16,6 +16,8 @@ interface AppContextType {
   isAuthModalOpen: boolean;
   openAuthModal: () => void;
   closeAuthModal: () => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
 }
 
 export const AppContext = createContext<AppContextType | null>(null);
@@ -24,6 +26,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<ViewMode>('poster');
   const [user, setUser] = useState<User | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const openAuthModal = () => setIsAuthModalOpen(true);
   const closeAuthModal = () => setIsAuthModalOpen(false);
@@ -53,7 +56,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     isAuthModalOpen,
     openAuthModal,
     closeAuthModal,
-  }), [mode, user, isAuthModalOpen]);
+    searchQuery,
+    setSearchQuery,
+  }), [mode, user, isAuthModalOpen, searchQuery]);
 
   return (
     <AppContext.Provider value={contextValue}>

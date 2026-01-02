@@ -65,7 +65,7 @@ export default function Header() {
     );
   }
 
-  const { user, logout, mode, setMode } = context;
+  const { user, logout, mode, setMode, searchQuery, setSearchQuery } = context;
   
   const handleToggleMode = () => {
     const newMode = mode === 'worker' ? 'poster' : 'worker';
@@ -92,6 +92,8 @@ export default function Header() {
               type="search"
               placeholder="Search for services or workers..."
               className="w-full rounded-full bg-background pl-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
         </div>
